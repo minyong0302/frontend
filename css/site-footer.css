@@ -1,0 +1,15 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid #d6e6fb;
+  background: #fff;
+  color: #3b5b85;
+  font-size: 0.875rem;
+  text-align: center;
+}
