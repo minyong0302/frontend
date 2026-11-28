@@ -1,0 +1,186 @@
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 메인 배너 */
+.introduce {
+  background-color: rgb(184,221,247);
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.intro-content {
+  font-size: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 공통 섹션 여백 및 제목 */
+.section {
+  padding: 72px 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+}
+
+.section-header h3 {
+  font-size: 1.6rem;
+}
+
+.more-link {
+  font-size: 0.9rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 2구역: 실시간 IoT 상태 카드 */
+.iot-preview {
+  background-color: var(--bg-light);
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.status-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-card .label {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.status-card .value {
+  font-size: 2rem;
+  color: var(--text-main);
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge.normal {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge.active {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+/* 3구역: 프로젝트 카드 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-thumb {
+  height: 180px;
+  background-color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-sub);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body h4 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+/* 인스타그램 배너 */
+.insta-banner {
+  border-top: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.insta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.insta-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* 모바일 반응형 (화면 너비 768px 이하) */
+@media (max-width: 768px) {
+  .status-grid,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h2 {
+    font-size: 1.8rem;
+  }
+}

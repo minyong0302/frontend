@@ -1,0 +1,22 @@
+.calender-img {
+  display: flex;
+  justify-content: center;
+}
+
+.calender-img img {
+  width: 60px;
+  height: 60px;
+}
+
+.calendar-wrapper {
+  display: flex;
+  justify-content: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.calendar-wrapper iframe {
+  width: 70%;
+  height: 600px;
+  border-radius: 8px;
+}

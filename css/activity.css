@@ -1,0 +1,118 @@
+body {
+  background: #f5f7fb;
+  color: #172033;
+  font-family: system-ui, sans-serif;
+}
+
+.activity-feed {
+  display: grid;
+  gap: 24px;
+  width: min(100% - 32px, 568px);
+  margin: 40px auto 56px;
+}
+
+.activity-feed h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.year-filter {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dfe5ef;
+}
+
+.year-filter label {
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+.year-filter select {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #a4b0c3;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.activity-records {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.activity-records:empty {
+  display: none;
+}
+
+.activity-post {
+  overflow: hidden;
+  border: 1px solid #dfe5ef;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.post-avatar {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dfe5ef;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.post-header small {
+  margin-left: auto;
+}
+
+.post-caption {
+  padding: 16px;
+}
+
+.activity-post h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.activity-post p {
+  margin: 8px 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.activity-photos {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.activity-photo {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
+
+.activity-post time,
+.activity-post small,
+.activity-empty,
+.site-footer {
+  color: #526178;
+  font-size: 0.875rem;
+}
+
+.site-footer {
+  padding: 16px;
+  border-top: 1px solid #dfe5ef;
+  background: #fff;
+  text-align: center;
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>아치셈틀 - 활동 기록 등록</title>
+    <link rel="stylesheet" href="../css/admin-activity.css" />
+    <script src="../js/admin-activity.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <a href="./activity.html">활동 기록 목록</a>
+      <h1>활동 기록 등록</h1>
+      <form id="activity-form" action="/api/admin/activities" method="post" enctype="multipart/form-data">
+        <fieldset>
+          <label for="title">제목 (필수)</label>
+          <input id="title" name="title" required />
+
+          <label for="activity-date">활동 날짜 (필수)</label>
+          <input id="activity-date" name="activityDate" type="date" required />
+
+          <label for="content">본문</label>
+          <textarea id="content" name="content" rows="6"></textarea>
+
+          <label for="images">사진</label>
+          <input id="images" name="images" type="file" accept="image/*" multiple />
+          <ul id="photo-previews" aria-label="선택한 사진" hidden></ul>
+
+          <button type="submit">등록</button>
+        </fieldset>
+      </form>
+      <p id="upload-status" role="status"></p>
+    </main>
+  </body>
+</html>
