@@ -1,92 +1,67 @@
-﻿body {
-  background: #f4f7fb;
-  color: #142b44;
+body {
+  background: #f4f9ff;
+  color: #0f2a4a;
   font: 1rem/1.6 system-ui, sans-serif;
 }
 
 main {
-  width: min(1120px, calc(100% - 48px));
-  margin: 32px auto 56px;
-}
-
-.navbar a[aria-current="page"] {
-  color: #0b5394;
-  font-weight: 700;
+  width: min(90%, 1152px);
+  margin-inline: auto;
+  margin-block: clamp(28px, 5.234vw, 67px) 56px;
 }
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 32px;
-  padding: clamp(28px, 6vw, 76px);
-  border-radius: 24px;
-  background:
-    radial-gradient(ellipse at top right, #2e649d 0, transparent 65%),
-    #102e4e;
-  color: #fff;
+  grid-template-columns: minmax(0, 46.22%) minmax(0, 1fr);
+  align-items: start;
+  column-gap: 5.44%;
+  min-height: clamp(290px, 39.6875vw, 508px);
+  padding-inline: 11.72% 1.91%;
+  border: 1px solid #d6e6fb;
+  border-radius: clamp(22px, 2.89vw, 37px);
+  background: #fff;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+}
+
+.hero-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 459 / 383;
+  margin-top: min(3.516vw, 45px);
+  object-fit: cover;
+}
+
+.hero-content {
+  margin-top: min(6.875vw, 88px);
 }
 
 .hero-affiliation {
   margin: 0;
-  color: #c0e0fb;
-  font-size: 0.9rem;
-  font-weight: 650;
+  color: #14489e;
+  font-size: clamp(0.75rem, 1.875vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2083;
 }
 
 .home-hero h1 {
-  margin: 10px 0 16px;
-  font-size: clamp(3rem, 8vw, 5.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.055em;
+  margin: min(1.484vw, 19px) 0 min(3.047vw, 39px);
+  font-size: clamp(2.375rem, 6.09375vw, 4.875rem);
+  font-weight: 900;
+  line-height: 0.8974;
 }
 
 .hero-description {
-  max-width: 27em;
   margin: 0;
-  color: #e6effa;
-  font-size: 1.08rem;
+  color: #3b5b85;
+  font-size: clamp(0.8125rem, 1.40625vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.6111;
   word-break: keep-all;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 26px;
-}
-
-.hero-actions a {
-  padding: 10px 16px;
-  border: 1px solid #b6d9fc;
-  border-radius: 9px;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.hero-actions a:first-child {
-  background: #d9edff;
-  color: #13385d;
-}
-
-.hero-actions a:hover {
-  background: #fff;
-  color: #13385d;
-}
-
-.hero-location {
-  display: grid;
-  gap: 2px;
-  padding: 14px 18px;
-  border: 1px solid #80a5c8;
-  border-radius: 12px;
-  background: #173e66;
-}
-
-.hero-location span {
-  color: #c0e0fb;
-  font-size: 0.82rem;
+.home-hero + .home-section {
+  margin-top: clamp(64px, 12.03vw, 154px);
 }
 
 .home-section {
@@ -131,8 +106,7 @@ main {
   color: #455c72;
 }
 
-.activity-grid,
-.shortcut-grid {
+.activity-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
@@ -273,6 +247,11 @@ main {
   margin: 3px 0;
 }
 
+.site-footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 main a:focus-visible,
 .insta-btn:focus-visible {
   outline: 3px solid #267fc0;
@@ -280,27 +259,44 @@ main a:focus-visible,
 }
 
 @media (max-width: 760px) {
-  main {
-    width: calc(100% - 32px);
-    margin-block: 16px 36px;
-  }
-
-  .home-hero {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    border-radius: 18px;
-  }
-
-  .hero-location {
-    justify-self: start;
-  }
-
-  .activity-grid,
-  .shortcut-grid {
+  .activity-grid {
     grid-template-columns: 1fr;
   }
 
   .home-section {
     margin-top: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    margin-block: 22px 36px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 16px;
+    min-height: 0;
+    padding: 24px 20px 32px;
+    text-align: center;
+  }
+
+  .hero-logo {
+    width: min(75%, 260px);
+    margin-top: 0;
+  }
+
+  .hero-content {
+    margin-top: 0;
+  }
+
+  .home-hero h1 {
+    margin: 12px 0 16px;
+    font-size: clamp(2.375rem, 10vw, 3.75rem);
+  }
+
+  .home-hero + .home-section {
+    margin-top: 40px;
   }
 }

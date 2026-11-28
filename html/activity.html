@@ -9,45 +9,48 @@
     <script src="../js/activity.js" defer></script>
   </head>
   <body>
-    <!-- 상단 고정 navbar -->
-    <header class="site-header">
-      <h3 class="logo">
-        <a href="../index.html"
-          ><img src="../img/셈틀로고.png" alt="동아리로고"
-        /></a>
-      </h3>
+    <header class="site-header home-header">
+      <a href="../index.html" class="home-brand">아치셈틀</a>
       <nav class="navbar" aria-label="주 메뉴">
-        <a href="../index.html">홈</a>
-        <a href="./members.html">집부 소개</a>
-        <a href="./schedule.html">동아리 일정</a>
-        <a href="./activity.html" aria-current="page">활동 기록</a>
-        <a href="./contact.html">안내</a>
-        <a href="">모니터링</a>
+        <a href="./club-intro.html">동아리 소개</a>
+        <a href="./activity.html" aria-current="page">활동기록</a>
+        <a href="./members.html">집부소개</a>
         <a href="./jokbo.html">족보</a>
+        <a href="../index.html#monitoring">모니터링</a>
       </nav>
     </header>
 
     <main class="activity-feed">
-      <h1>활동 기록</h1>
-
-      <div class="year-filter" hidden>
-        <label for="activity-year">연도</label>
-        <select id="activity-year"></select>
+      <div class="activity-heading">
+        <h1>활동기록</h1>
+        <p>연도</p>
       </div>
-      <p class="activity-empty" role="status" hidden></p>
-      <div class="activity-records"></div>
+
+      <div class="activity-panel">
+        <div class="activity-toolbar">
+          <p class="activity-empty" role="status" hidden></p>
+          <div class="year-filter" hidden>
+            <select id="activity-year" aria-label="활동 연도"></select>
+          </div>
+        </div>
+        <div class="activity-records"></div>
+      </div>
 
       <template id="activity-post-template">
         <article class="activity-post">
-          <header class="post-header">
-            <img class="post-avatar" src="../img/셈틀로고.png" alt="" />
-            <strong>아치셈틀</strong>
-          </header>
-          <div class="activity-photos"></div>
+          <div class="activity-media" hidden>
+            <div class="activity-photos"></div>
+            <div class="photo-controls" hidden>
+              <span class="photo-count" aria-live="polite"></span>
+              <button class="photo-prev" type="button" aria-label="이전 사진" aria-disabled="true">‹</button>
+              <button class="photo-next" type="button" aria-label="다음 사진">›</button>
+            </div>
+          </div>
+          <img class="post-icon-strip" src="../img/activity-feed-icons.png" width="346" height="28" alt="" />
           <div class="post-caption">
             <h2></h2>
             <p></p>
-            <time></time>
+            <time hidden></time>
           </div>
         </article>
       </template>

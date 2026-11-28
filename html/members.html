@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,168 +8,88 @@
     <link rel="stylesheet" href="../css/members.css" />
   </head>
   <body>
-   <!-- 상단 고정 navbar -->
-    <header class="site-header">
-      <h3 class="logo">
-        <a href="../index.html"
-          ><img src="../img/셈틀로고.png" alt="동아리로고"
-        /></a>
-      </h3>
+    <header class="site-header home-header">
+      <a href="../index.html" class="home-brand">아치셈틀</a>
       <nav class="navbar" aria-label="주 메뉴">
-        <a href="../index.html">홈</a>
-        <a href="./members.html">집부 소개</a>
-        <a href="./schedule.html">동아리 일정</a>
-        <a href="./activity.html">활동 기록</a>
-        <a href="./contact.html">안내</a>
-        <a href="">모니터링</a>
+        <a href="./club-intro.html">동아리 소개</a>
+        <a href="./activity.html">활동기록</a>
+        <a href="./members.html" aria-current="page">집부소개</a>
         <a href="./jokbo.html">족보</a>
+        <a href="../index.html#monitoring">모니터링</a>
       </nav>
     </header>
-    
-    <main class="members-container">
-      <h1 class="page-title">집부 소개</h1>
 
-      <!-- 섹션 1 -->
-      <section class="member-section">
-        <h2 class="section-title">회장</h2>
+    <main class="members-panel">
+      <h1>집부소개</h1>
 
-        <div class="member-grid">
-          <article class="member-card">
-            <div class="member-photo">
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB1kSudjPbsOnCfNKM6CcaVBE_hOn6ApAqXJhCdjpIUA&s=10" alt="프로필 사진" />
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">김세윤</h3>
-              <p class="member-role">컴퓨터공학전공 23학번</p>
-          </article>
+      <div class="org-chart">
+        <ul class="org-leadership" aria-label="회장단" role="list">
+          <li class="member-card">
+            <p><strong>김세윤</strong> 회장</p>
+            <p class="member-major">컴퓨터공학전공 23학번</p>
+          </li>
+          <li class="member-card">
+            <p><strong>김태우</strong> 부회장</p>
+            <p class="member-major">컴퓨터공학전공 23학번</p>
+          </li>
+        </ul>
+
+        <div class="org-departments">
+          <section class="org-department" aria-labelledby="finance-title">
+            <h2 id="finance-title">총무부</h2>
+            <ul class="department-members" role="list">
+              <li class="member-card">
+                <p><strong>이영림</strong> 부장</p>
+                <p class="member-major">컴퓨터공학전공 25학번</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="org-department" aria-labelledby="planning-title">
+            <h2 id="planning-title">기획부</h2>
+            <ul class="department-members" role="list">
+              <li class="member-card">
+                <p><strong>윤무진</strong> 부장</p>
+                <p class="member-major">컴퓨터공학전공 23학번</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="org-department" aria-labelledby="study-title">
+            <h2 id="study-title">학습부</h2>
+            <ul class="department-members" role="list">
+              <li class="member-card">
+                <p><strong>정민혁</strong> 부장</p>
+                <p class="member-major">컴퓨터공학전공 22학번</p>
+              </li>
+              <li class="member-card">
+                <p><strong>김대원</strong> 부원</p>
+                <p class="member-major">컴퓨터공학전공 25학번</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="org-department" aria-labelledby="publicity-title">
+            <h2 id="publicity-title">홍보부</h2>
+            <ul class="department-members" role="list">
+              <li class="member-card">
+                <p><strong>정다은</strong> 부장</p>
+                <p class="member-major">컴퓨터공학전공 25학번</p>
+              </li>
+              <li class="member-card">
+                <p><strong>김에스더</strong> 부원</p>
+                <p class="member-major">컴퓨터공학전공 26학번</p>
+              </li>
+            </ul>
+          </section>
         </div>
-      </section>
-
-      <hr class="section-divider" />
-
-      <!-- 섹션 2 -->
-      <section class="member-section">
-        <h2 class="section-title">부회장</h2>
-
-        <div class="member-grid">
-          <article class="member-card">
-            <div class="member-photo">
-              <!-- <img src="이미지경로" alt="프로필 사진" /> -->
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">김태우</h3>
-              <p class="member-role">컴퓨터공학전공 23학번</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-       <!-- 섹션 3 -->
-      <section class="member-section">
-        <h2 class="section-title">총무부</h2>
-
-        <div class="member-grid">
-          <article class="member-card">
-            <div class="member-photo">
-              <!-- <img src="이미지경로" alt="프로필 사진" /> -->
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">이영림</h3>
-              <p class="member-desc">부장</p>
-              <p class="member-role">컴퓨터공학전공 25학번</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-        <!-- 섹션 4 -->
-      <section class="member-section">
-        <h2 class="section-title">기획부</h2>
-
-        <div class="member-grid">
-          <article class="member-card">
-            <div class="member-photo">
-              <!-- <img src="이미지경로" alt="프로필 사진" /> -->
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">윤무진</h3>
-              <p class="member-desc">부장</p>
-              <p class="member-role">컴퓨터공학전공 23학번</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 섹션 4 -->
-      <section class="member-section">
-        <h2 class="section-title">학습부</h2>
-
-        <div class="member-grid">
-          <article class="member-card">
-            <div class="member-photo">
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCGWJbSHJcCMy7oaJw47tyzBlDg0JfcTJQfwvfpWddXg&s=10" alt="프로필 사진" />
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">정민혁</h3>
-              <p class="member-desc">부장</p>
-              <p class="member-role">컴퓨터공학전공 22학번</p>
-            </div>
-          </article>
-          <article class="member-card">
-            <div class="member-photo">
-              <!-- <img src="" alt="프로필 사진" /> -->
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">김대원</h3>
-              <p class="member-desc">부원</p>
-              <p class="member-role">컴퓨터공학전공 25학번</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 섹션 5 -->
-      <section class="member-section">
-        <h2 class="section-title">홍보부</h2>
-
-        <div class="member-grid">
-          <article class="member-card">
-            <div class="member-photo">
-              <!-- <img src="" alt="프로필 사진" /> -->
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">정다은</h3>
-              <p class="member-desc">부장</p>
-              <p class="member-role">컴퓨터공학전공 25학번</p>
-            </div>
-          </article>
-          <article class="member-card">
-            <div class="member-photo">
-              <!-- <img src="이미지경로" alt="프로필 사진" /> -->
-            </div>
-            <div class="member-info">
-              <h3 class="member-name">김에스더</h3>
-              <p class="member-desc">부원</p>
-              <p class="member-role">컴퓨터공학전공 26학번</p>
-            </div>
-          </article>
-        </div>
-      </section>
+      </div>
     </main>
 
-    <!-- 하단 -->
     <footer class="site-footer">
-      <div class="container">
-        <p><strong>셈틀</strong> | 위치: 공학관 308호 | 문의: 동아리 이메일</p>
-        <p>
-          &copy; 2026 아치셈틀. Built by Project 배짱이.<a
-            href="https://github.com/alshedivat/al-folio"
-            target="_blank"
-            rel="noopener noreferrer"
-          ></a>
-        </p>
-        <p>Korea Maritime &amp; Ocean University.</p>
-      </div>
+      <p><strong>셈틀</strong> | 위치: 공학관 308호 | 문의: 동아리 이메일</p>
+      <p>&copy; 2026 아치셈틀. Built by Project 배짱이.</p>
+      <p>Korea Maritime &amp; Ocean University.</p>
     </footer>
   </body>
 </html>
