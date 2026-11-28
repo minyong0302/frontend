@@ -1,111 +1,250 @@
+﻿body {
+  background: #f4f7fb;
+  color: #142b44;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
 main {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 32px auto 56px;
 }
 
-/* 메인 배너 */
-.introduce {
-  background-color: rgb(184,221,247);
-  padding: 100px 20px;
-  text-align: center;
+.navbar a[aria-current="page"] {
+  color: #0b5394;
+  font-weight: 700;
 }
 
-.intro-content {
-  font-size: 16px;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 24px;
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 32px;
+  padding: clamp(28px, 6vw, 76px);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at top right, #2e649d 0, transparent 65%),
+    #102e4e;
+  color: #fff;
 }
 
-.hero p {
-  font-size: 1.1rem;
-  opacity: 0.9;
-  margin-bottom: 32px;
+.hero-affiliation {
+  margin: 0;
+  color: #c0e0fb;
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 
-.hero-buttons {
+.home-hero h1 {
+  margin: 10px 0 16px;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.hero-description {
+  max-width: 27em;
+  margin: 0;
+  color: #e6effa;
+  font-size: 1.08rem;
+  word-break: keep-all;
+}
+
+.hero-actions {
   display: flex;
-  justify-content: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
 }
 
-/* 공통 섹션 여백 및 제목 */
-.section {
-  padding: 72px 0;
+.hero-actions a {
+  padding: 10px 16px;
+  border: 1px solid #b6d9fc;
+  border-radius: 9px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-actions a:first-child {
+  background: #d9edff;
+  color: #13385d;
+}
+
+.hero-actions a:hover {
+  background: #fff;
+  color: #13385d;
+}
+
+.hero-location {
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 1px solid #80a5c8;
+  border-radius: 12px;
+  background: #173e66;
+}
+
+.hero-location span {
+  color: #c0e0fb;
+  font-size: 0.82rem;
+}
+
+.home-section {
+  margin-top: 36px;
 }
 
 .section-header {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 28px;
+  gap: 8px 20px;
+  margin-bottom: 14px;
 }
 
-.section-header h3 {
-  font-size: 1.6rem;
+.section-header h2,
+.monitoring-panel h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
 }
 
 .more-link {
-  font-size: 0.9rem;
-  color: var(--primary);
-  font-weight: 600;
+  color: #165b97;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-underline-offset: 4px;
 }
 
-/* 2구역: 실시간 IoT 상태 카드 */
-.iot-preview {
-  background-color: var(--bg-light);
+.activity-status,
+.activity-preview,
+.shortcut-grid a {
+  border: 1px solid #dbe5ef;
+  border-radius: 14px;
+  background: #fff;
 }
 
-.status-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.status-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+.activity-status {
+  margin: 0;
   padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  color: #455c72;
 }
 
-.status-card .label {
+.activity-grid,
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.activity-grid[hidden] {
+  display: none;
+}
+
+.activity-preview {
+  overflow: hidden;
+}
+
+.activity-thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.activity-preview-content {
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.activity-preview time {
+  color: #455c72;
+  font-size: 0.84rem;
+}
+
+.activity-preview h3 {
+  margin: 3px 0 0;
+  font-size: 1.08rem;
+}
+
+.activity-preview p {
+  margin: 6px 0 0;
+  color: #455c72;
+}
+
+.activity-preview p:not([hidden]) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.shortcut-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shortcut-grid a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 2px 12px;
+  height: 100%;
+  min-height: 104px;
+  padding: 18px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.shortcut-grid a:hover {
+  border-color: #6d9dc7;
+  background: #eef6ff;
+}
+
+.shortcut-grid a span:not(.shortcut-arrow) {
+  grid-row: 2;
+  color: #455c72;
   font-size: 0.9rem;
-  color: var(--text-sub);
+  word-break: keep-all;
 }
 
-.status-card .value {
-  font-size: 2rem;
-  color: var(--text-main);
+.shortcut-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: #165b97;
+  font-size: 1.3rem;
 }
 
-.badge {
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
+.monitoring-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 28px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: #e6eff9;
+  scroll-margin-top: 80px;
 }
 
-.badge.normal {
-  background-color: #dcfce7;
-  color: #166534;
+.monitoring-panel h2 {
+  font-size: 1rem;
 }
 
-.badge.active {
-  background-color: #dbeafe;
-  color: #1e40af;
+.monitoring-panel p {
+  margin: 0;
+  color: #455c72;
+  font-size: 0.9rem;
 }
 
-/* 인스타그램 배너 */
-.insta-banner {
-  border-top: 1px solid #e5e7eb;
-  background-color: #f9fafb;
-  padding: 36px 20px;
+.insta-banner,
+.site-footer {
+  padding: 24px;
+  border-top: 1px solid #dbe5ef;
+  background: #fff;
   text-align: center;
 }
 
@@ -113,28 +252,55 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 22px;
+  padding: 8px 16px;
+  border: 1px solid #c8d8e8;
   border-radius: 999px;
-  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 600;
+  color: #154f82;
+  font-weight: 700;
   text-decoration: none;
-  transition: transform 0.2s, opacity 0.2s;
 }
 
 .insta-btn:hover {
-  transform: translateY(-2px);
-  opacity: 0.9;
+  background: #eef6ff;
 }
 
-/* 모바일 반응형 (화면 너비 768px 이하) */
-@media (max-width: 768px) {
-  .status-grid {
+.site-footer {
+  color: #455c72;
+  font-size: 0.85rem;
+}
+
+.site-footer p {
+  margin: 3px 0;
+}
+
+main a:focus-visible,
+.insta-btn:focus-visible {
+  outline: 3px solid #267fc0;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  main {
+    width: calc(100% - 32px);
+    margin-block: 16px 36px;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    border-radius: 18px;
+  }
+
+  .hero-location {
+    justify-self: start;
+  }
+
+  .activity-grid,
+  .shortcut-grid {
     grid-template-columns: 1fr;
   }
 
-  .hero h2 {
-    font-size: 1.8rem;
+  .home-section {
+    margin-top: 28px;
   }
 }
