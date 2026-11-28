@@ -101,51 +101,6 @@ main {
   color: #1e40af;
 }
 
-/* 3구역: 프로젝트 카드 */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.card {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: #ffffff;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-}
-
-.card-thumb {
-  height: 180px;
-  background-color: #e5e7eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-sub);
-}
-
-.card-body {
-  padding: 20px;
-}
-
-.card-body h4 {
-  font-size: 1.15rem;
-  margin-bottom: 8px;
-}
-
-.card-body p {
-  font-size: 0.9rem;
-  color: var(--text-sub);
-}
-
 /* 인스타그램 배너 */
 .insta-banner {
   border-top: 1px solid #e5e7eb;
@@ -175,8 +130,7 @@ main {
 
 /* 모바일 반응형 (화면 너비 768px 이하) */
 @media (max-width: 768px) {
-  .status-grid,
-  .card-grid {
+  .status-grid {
     grid-template-columns: 1fr;
   }
 
