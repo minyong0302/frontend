@@ -1,6 +1,7 @@
 import { randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { handleActivityRequest } from "./activity-server.mjs";
 
 const {
   RESEND_API_KEY,
@@ -48,88 +49,6 @@ function json(response, status, payload) {
     "Cache-Control": "no-store",
   });
   response.end(JSON.stringify(payload));
-}
-
-async function proxyActivities(request, response, url) {
-  if (request.method !== "GET") {
-    response.setHeader("Allow", "GET");
-    return json(response, 405, { message: "GET 요청만 지원해요." });
-  }
-
-  const backend =
-    process.env.CLUBSITE_API_ORIGIN ??
-    "https://kimminjun-macbookair.tailf69d8d.ts.net";
-
-  try {
-    const target = new URL(url.pathname, backend);
-    target.search = url.search;
-    const upstream = await fetch(target, {
-      headers: { Accept: "application/json" },
-      redirect: "error",
-      signal: AbortSignal.timeout(5_000),
-    });
-    const body = await upstream.text();
-    if (!upstream.headers.get("content-type")?.includes("application/json")) {
-      return json(response, 502, {
-        message: "활동 서버에서 JSON 응답을 받지 못했어요.",
-      });
-    }
-    response.writeHead(upstream.status, {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-    });
-    return response.end(body);
-  } catch {
-    return json(response, 502, {
-      message: "활동 서버에 연결할 수 없어요. Tailscale 연결을 확인해 주세요.",
-    });
-  }
-}
-
-async function proxyActivityUpload(request, response, url) {
-  if (request.method !== "POST") {
-    response.setHeader("Allow", "POST");
-    return json(response, 405, { message: "POST 요청만 지원해요." });
-  }
-
-  const contentType = request.headers["content-type"];
-  if (!contentType?.toLowerCase().startsWith("multipart/form-data;")) {
-    request.resume();
-    return json(response, 415, { message: "등록 요청 형식이 올바르지 않아요." });
-  }
-
-  const backend =
-    process.env.CLUBSITE_API_ORIGIN ??
-    "https://kimminjun-macbookair.tailf69d8d.ts.net";
-  const headers = new Headers({
-    Accept: "application/json",
-    "Content-Type": contentType,
-  });
-  for (const name of ["authorization", "cookie", "origin", "referer", "content-length"]) {
-    if (request.headers[name]) headers.set(name, request.headers[name]);
-  }
-
-  try {
-    const upstream = await fetch(new URL(url.pathname, backend), {
-      method: "POST",
-      headers,
-      body: request,
-      duplex: "half",
-      redirect: "error",
-      signal: AbortSignal.timeout(30_000),
-    });
-    const isJson = upstream.headers.get("content-type")?.includes("application/json");
-    if (isJson) return json(response, upstream.status, await upstream.json());
-
-    await upstream.body?.cancel();
-    if (!upstream.ok) {
-      return json(response, upstream.status, { message: "활동 기록을 등록하지 못했어요." });
-    }
-    return json(response, 502, { message: "활동 서버의 등록 응답을 확인할 수 없어요." });
-  } catch {
-    request.resume();
-    return json(response, 502, { message: "활동 서버에 요청을 완료하지 못했어요." });
-  }
 }
 
 async function sendCode(email, code) {
@@ -259,6 +178,7 @@ const types = {
   html: "text/html; charset=utf-8",
   css: "text/css; charset=utf-8",
   js: "text/javascript; charset=utf-8",
+  mjs: "text/javascript; charset=utf-8",
   png: "image/png",
   jpg: "image/jpeg",
   jpeg: "image/jpeg",
@@ -269,18 +189,13 @@ createServer(async (request, response) => {
   try {
     const url = new URL(request.url, "http://localhost");
     const path = url.pathname;
-    if (path === "/api/activities/years" || path === "/api/activities") {
-      return await proxyActivities(request, response, url);
-    }
-    if (path === "/api/admin/activities") {
-      return await proxyActivityUpload(request, response, url);
-    }
+    if (await handleActivityRequest(request, response, url, json)) return;
     if (path === "/api/jokbo/send" || path === "/api/jokbo/verify") {
       return await authenticate(request, response, path);
     }
     const file = path === "/" ? "/index.html" : decodeURIComponent(path);
     const isPublic =
-      /^\/(?:index\.html|html\/[\p{L}\d _-]+\.html|css\/[\p{L}\d _-]+\.css|js\/(?:home|jokbo|activity|admin)\.js|img\/[\p{L}\d _-]+\.(?:png|jpe?g|webp))$/u;
+      /^\/(?:index\.html|html\/[\p{L}\d _-]+\.html|css\/[\p{L}\d _-]+\.css|js\/(?:home|jokbo|activity|admin)\.js|js\/activity-archive\.mjs|img\/[\p{L}\d _-]+\.(?:png|jpe?g|webp))$/u;
     if (["GET", "HEAD"].includes(request.method) && isPublic.test(file)) {
       const content = await readFile(new URL("." + file, import.meta.url));
       response.writeHead(200, {

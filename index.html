@@ -6,7 +6,7 @@
     <title>아치셈틀 - 홈</title>
     <link rel="stylesheet" href="./css/site-header.css" />
     <link rel="stylesheet" href="./css/index.css" />
-    <script type="module" src="./js/home.js"></script>
+    <link rel="stylesheet" href="./css/site-footer.css" />
   </head>
   <body>
     <header class="site-header home-header">
@@ -15,8 +15,8 @@
         <a href="./html/club-intro.html">동아리 소개</a>
         <a href="./html/activity.html">활동기록</a>
         <a href="./html/members.html">집부소개</a>
-        <a href="./html/jokbo.html">족보</a>
-        <a href="#monitoring">모니터링</a>
+        <a href="./html/jokbo.html">자료집</a>
+        <a href="./html/monitoring.html">모니터링</a>
       </nav>
     </header>
 
@@ -30,38 +30,6 @@
         </div>
       </section>
 
-      <section class="home-section" aria-labelledby="recent-title">
-        <div class="section-header">
-          <h2 id="recent-title">최근 활동</h2>
-          <a href="./html/activity.html" class="more-link">활동 기록 전체 보기 <span aria-hidden="true">→</span></a>
-        </div>
-        <p class="activity-status" id="recent-activity-status" role="status">스터디와 동아리 행사 소식은 활동 기록에서 확인할 수 있어요.</p>
-        <div class="activity-grid" id="recent-activity-list" hidden></div>
-        <template id="recent-activity-template">
-          <article class="activity-preview">
-            <img class="activity-thumbnail" alt="" loading="lazy" decoding="async" hidden />
-            <div class="activity-preview-content">
-              <time></time>
-              <h3></h3>
-              <p></p>
-            </div>
-          </article>
-        </template>
-      </section>
-
-      <section class="home-section" aria-labelledby="shortcuts-title">
-        <div class="section-header">
-          <h2 id="shortcuts-title">동아리 바로가기</h2>
-        </div>
-        <ul class="shortcut-grid">
-          <li><a href="./html/members.html"><strong>집부 소개</strong><span>동아리를 운영하는 집부를 소개해요.</span><span class="shortcut-arrow" aria-hidden="true">→</span></a></li>
-        </ul>
-      </section>
-
-      <section class="monitoring-panel" id="monitoring" aria-labelledby="monitoring-title">
-        <h2 id="monitoring-title">IoT 모니터링</h2>
-        <p>대시보드 연동 준비 중이에요.</p>
-      </section>
     </main>
 
     <!-- 푸터 바로 위: 동아리 인스타그램 연결 영역 -->
@@ -91,9 +59,8 @@
     <footer class="site-footer">
       <div class="container">
         <p><strong>셈틀</strong> | 위치: 공학1관 308호 | 문의: 동아리 이메일</p>
-        <p>&copy; 2026 아치셈틀. Built by Project 배짱이.</p>
+        <p>&copy; 2026 아치셈틀. Built by Project 배짱이. <a class="admin-link" href="./html/admin.html" aria-label="관리자 로그인">🔒</a></p>
         <p>Korea Maritime &amp; Ocean University.</p>
-        <p><a href="./html/admin.html">관리자</a></p>
       </div>
     </footer>
   </body>

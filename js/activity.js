@@ -1,21 +1,4 @@
-const archiveYear = "2026";
-const archivedActivities = [
-  ["spring-opening", "1학기 개강총회"],
-  ["python-seminar", "파이썬 세미나"],
-  ["github-seminar", "깃허브 세미나"],
-  ["retreat", "MT"],
-  ["teachers-day", "스승의 날"],
-  ["exam-snacks", "기말고사 간식사업"],
-  ["spring-closing", "1학기 종강총회"],
-  ["fall-opening", "2학기 개강총회"],
-  ["esports", "e 스포츠"],
-  ["project", "배짱이 프로젝트"],
-  ["fall-closing", "2학기 종강총회"],
-].map(([key, title]) => ({
-  id: `archive-${key}`,
-  title,
-  imageUrl: `../img/activity-${key}.jpg`,
-}));
+import { archiveYear, archivedActivities } from "./activity-archive.mjs";
 
 async function fetchActivities(path) {
   const response = await fetch(path);
@@ -32,17 +15,23 @@ function initPhotoControls(card, photos, title, total) {
   const counter = controls.querySelector(".photo-count");
   const prev = controls.querySelector(".photo-prev");
   const next = controls.querySelector(".photo-next");
+  const indicators = controls.querySelector(".photo-dots");
+  const dots = indicators ? Array.from({ length: total }, () => document.createElement("span")) : [];
+  indicators?.append(...dots);
   let current = 0;
 
   function update() {
     counter.textContent = `${current + 1}/${total}`;
     prev.setAttribute("aria-disabled", String(current === 0));
     next.setAttribute("aria-disabled", String(current === total - 1));
+    dots.forEach((dot, index) => dot.classList.toggle("is-current", index === current));
   }
 
   function goTo(index) {
     if (index < 0 || index >= total) return;
     photos.scrollTo({ left: photos.children[index].offsetLeft, behavior: "instant" });
+    current = index;
+    update();
   }
 
   photos.tabIndex = 0;
@@ -61,10 +50,12 @@ function initPhotoControls(card, photos, title, total) {
   controls.hidden = false;
 }
 
-function createActivityCard(activity, template) {
-  const card = template.content.firstElementChild.cloneNode(true);
+function getActivityImages(activity) {
+  return activity.imageUrls?.length ? activity.imageUrls : (activity.imageUrl ? [activity.imageUrl] : []);
+}
+
+function populateActivityDetail(card, activity) {
   const title = card.querySelector("h2");
-  title.id = `activity-title-${activity.id}`;
   title.textContent = activity.title;
   card.setAttribute("aria-labelledby", title.id);
 
@@ -81,9 +72,9 @@ function createActivityCard(activity, template) {
   content.hidden = !activity.content;
 
   const photos = card.querySelector(".activity-photos");
-  const imageUrls = activity.imageUrls?.length ? activity.imageUrls : (activity.imageUrl ? [activity.imageUrl] : []);
+  const imageUrls = getActivityImages(activity);
   card.querySelector(".activity-media").hidden = !imageUrls.length;
-  card.querySelector(".post-icon-strip").hidden = !imageUrls.length;
+  card.querySelector(".detail-footer").hidden = !imageUrls.length;
   imageUrls.forEach((url, index) => {
     const image = document.createElement("img");
     image.className = "activity-photo";
@@ -94,8 +85,6 @@ function createActivityCard(activity, template) {
     photos.append(image);
   });
   if (imageUrls.length > 1) initPhotoControls(card, photos, activity.title, imageUrls.length);
-
-  return card;
 }
 
 async function initActivityPage() {
@@ -104,7 +93,28 @@ async function initActivityPage() {
   const emptyMessage = document.querySelector(".activity-empty");
   const cardsContainer = document.querySelector(".activity-records");
   const template = document.querySelector("#activity-post-template");
+  const list = document.querySelector("#activity-list");
+  const detail = document.querySelector("#activity-detail");
+  const detailTemplate = document.querySelector("#activity-detail-template");
   let latestRequest = 0;
+
+  function openDetail(activity, trigger) {
+    const listScroll = window.scrollY;
+    const post = detailTemplate.content.firstElementChild.cloneNode(true);
+    populateActivityDetail(post, activity);
+    post.querySelector(".detail-back").addEventListener("click", () => {
+      detail.hidden = true;
+      detail.replaceChildren();
+      list.hidden = false;
+      trigger.focus({ preventScroll: true });
+      window.scrollTo(0, listScroll);
+    });
+    detail.replaceChildren(post);
+    list.hidden = true;
+    detail.hidden = false;
+    post.querySelector("h2").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
 
   function showMessage(message) {
     emptyMessage.hidden = !message;
@@ -112,12 +122,30 @@ async function initActivityPage() {
   }
 
   function renderCards(activities) {
-    cardsContainer.replaceChildren(...activities.map((activity) => createActivityCard(activity, template)));
+    cardsContainer.replaceChildren(...activities.map((activity) => {
+      const trigger = template.content.firstElementChild.cloneNode(true);
+      const cover = trigger.querySelector(".activity-cover");
+      const title = trigger.querySelector(".activity-cover-title");
+      const [coverUrl] = getActivityImages(activity);
+      title.textContent = activity.title;
+      if (coverUrl) {
+        trigger.setAttribute("aria-label", activity.title);
+        cover.addEventListener("error", () => {
+          cover.hidden = true;
+          title.hidden = false;
+        }, { once: true });
+        cover.src = coverUrl;
+        cover.hidden = false;
+        title.hidden = true;
+      }
+      trigger.addEventListener("click", () => openDetail(activity, trigger));
+      return trigger;
+    }));
   }
 
   function showArchive() {
     renderCards(archivedActivities);
-    showMessage("보관된 2026년 활동 사진을 표시하고 있어요.");
+    showMessage("");
   }
 
   async function showSelectedYear() {

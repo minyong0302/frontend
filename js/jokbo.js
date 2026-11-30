@@ -15,7 +15,7 @@ async function request(action, payload) {
     body: JSON.stringify(payload),
   });
   if (!response.headers.get("Content-Type")?.includes("application/json")) {
-    throw new Error("족보 인증 서버에 연결할 수 없어요.");
+    throw new Error("자료집 인증 서버에 연결할 수 없어요.");
   }
   const result = await response.json();
   if (!response.ok) throw new Error(result.message);
@@ -29,7 +29,7 @@ async function submit(action) {
     await action();
   } catch (error) {
     status.textContent = error instanceof TypeError
-      ? "족보 인증 서버에 연결할 수 없어요."
+      ? "자료집 인증 서버에 연결할 수 없어요."
       : error.message;
   } finally {
     send.disabled = verify.disabled = changeEmail.disabled = false;
