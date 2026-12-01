@@ -184,11 +184,6 @@ body {
   white-space: pre-wrap;
 }
 
-.activity-post time:not([hidden]) {
-  display: block;
-  margin-top: 6px;
-}
-
 @media (max-width: 560px) {
   .activity-feed {
     margin-block: 24px 36px;
@@ -383,6 +378,16 @@ body {
   grid-area: footer;
   padding: 10px 14px;
   border-top: 1px solid #d6e6fb;
+}
+
+.detail-footer:not([hidden]) {
+  display: grid;
+  gap: 6px;
+}
+
+.detail-date:not([hidden]) {
+  color: #526278;
+  font-size: 0.8125rem;
 }
 
 .detail-footer .post-icon-strip {

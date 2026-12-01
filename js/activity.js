@@ -1,11 +1,8 @@
-import { archiveYear, archivedActivities } from "./activity-archive.mjs";
+import { archiveActivityDates, archiveYear, archivedActivities, freshmanWelcomeActivity } from "./activity-archive.mjs";
+import { api } from "./clubsite-api.js";
 
 async function fetchActivities(path) {
-  const response = await fetch(path);
-  if (!response.ok) {
-    throw new Error(`Activity API returned ${response.status}`);
-  }
-  const data = await response.json();
+  const data = await api(path);
   if (!Array.isArray(data)) throw new Error("Invalid activity response");
   return data;
 }
@@ -59,11 +56,13 @@ function populateActivityDetail(card, activity) {
   title.textContent = activity.title;
   card.setAttribute("aria-labelledby", title.id);
 
-  if (activity.activityDate) {
-    const date = card.querySelector("time");
-    const [year, month, day] = activity.activityDate.split("-").map(Number);
-    date.dateTime = activity.activityDate;
-    date.textContent = `${year}년 ${month}월 ${day}일`;
+  const date = card.querySelector(".detail-date");
+  const activityDate = activity.activityDate || archiveActivityDates[activity.id];
+  const dateParts = /^\d{4}-(\d{2})-(\d{2})$/.exec(activityDate ?? "");
+  if (dateParts) {
+    const [, month, day] = dateParts;
+    date.dateTime = activityDate;
+    date.textContent = `${Number(month)}월 ${Number(day)}일`;
     date.hidden = false;
   }
 
@@ -74,7 +73,8 @@ function populateActivityDetail(card, activity) {
   const photos = card.querySelector(".activity-photos");
   const imageUrls = getActivityImages(activity);
   card.querySelector(".activity-media").hidden = !imageUrls.length;
-  card.querySelector(".detail-footer").hidden = !imageUrls.length;
+  card.querySelector(".post-icon-strip").hidden = !imageUrls.length;
+  card.querySelector(".detail-footer").hidden = !imageUrls.length && date.hidden;
   imageUrls.forEach((url, index) => {
     const image = document.createElement("img");
     image.className = "activity-photo";
@@ -156,7 +156,12 @@ async function initActivityPage() {
     try {
       const activities = await fetchActivities(`/api/activities?year=${encodeURIComponent(year)}`);
       if (request !== latestRequest) return;
-      renderCards(activities);
+      if (year === archiveYear && !activities.length) {
+        showArchive();
+        return;
+      }
+      const showWelcome = year === archiveYear && !activities.some(({ id }) => id === freshmanWelcomeActivity.id);
+      renderCards(showWelcome ? [freshmanWelcomeActivity, ...activities] : activities);
       showMessage(activities.length ? "" : "이 연도에는 등록된 활동이 없어요.");
     } catch {
       if (request !== latestRequest) return;
@@ -168,11 +173,8 @@ async function initActivityPage() {
   yearFilter.hidden = true;
   showMessage("활동 연도를 불러오는 중이에요.");
   try {
-    const years = await fetchActivities("/api/activities/years");
-    if (!years.length) {
-      showMessage("아직 등록된 활동이 없어요.");
-      return;
-    }
+    const storedYears = await fetchActivities("/api/activities/years");
+    const years = [...new Set([archiveYear, ...storedYears.map(String)])].sort().reverse();
 
     yearSelect.replaceChildren(...years.map((year) => new Option(`${year}년`, year)));
     yearSelect.value = String(years[0]);
